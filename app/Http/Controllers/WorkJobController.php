@@ -2,16 +2,17 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\WorkJob;
 use Illuminate\Http\Request;
 
-class JobController extends Controller
+class WorkJobController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
     public function index()
     {
-        //
+        return view('job.index', ['jobs' => WorkJob::all()]);
     }
 
     /**
@@ -33,9 +34,9 @@ class JobController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(WorkJob $job)
     {
-        //
+        return view('job.show', compact('job'));
     }
 
     /**
