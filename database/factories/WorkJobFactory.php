@@ -1,0 +1,31 @@
+<?php
+
+namespace Database\Factories;
+
+use App\Models\Job;
+use App\Models\WorkJob;
+use Illuminate\Database\Eloquent\Factories\Factory;
+
+/**
+ * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Job>
+ */
+class WorkJobFactory extends Factory
+{
+
+    /**
+     * Define the model's default state.
+     *
+     * @return array<string, mixed>
+     */
+    public function definition(): array
+    {
+        return [
+            'title' => fake()->jobTitle,
+            'description' => fake()->paragraph(3, true),
+            'salary' => fake()->numberBetween(5_000, 150_000),
+            'location' => fake()->city,
+            'category' => fake()->randomElement(WorkJob::$category),
+            'experience' => fake()->randomElement(WorkJob::$experience)
+        ];
+    }
+}
