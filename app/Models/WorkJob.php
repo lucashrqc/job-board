@@ -15,6 +15,15 @@ class WorkJob extends Model
     /** @use HasFactory<\Database\Factories\JobFactory> */
     use HasFactory;
 
+    protected $fillable = [
+        'title',
+        'location',
+        'salary',
+        'description',
+        'experience',
+        'category'
+    ];
+
     public function employer(): BelongsTo
     {
         return $this->belongsTo(Employer::class);

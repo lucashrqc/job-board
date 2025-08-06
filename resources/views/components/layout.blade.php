@@ -33,6 +33,9 @@
                     </a>
                 </li>
                 <li>
+                    <a href="{{ route('employer-jobs.index') }}">My Jobs</a>
+                </li>
+                <li>
                     <form action="{{ route('auth.destroy') }}" method="POST">
                         @csrf
                         @method('DELETE')
