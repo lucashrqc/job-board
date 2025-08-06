@@ -15,6 +15,7 @@ class JobApplication extends Model
         'expected_salary',
         'work_job_id',
         'user_id',
+        'cv_path'
     ];
 
     public function work_job(): BelongsTo

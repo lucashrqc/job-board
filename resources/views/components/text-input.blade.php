@@ -1,15 +1,38 @@
 <div class="relative">
-    @if ($formRef)
-        <button type="button"
-            @click="$refs['input-{{ $name }}'].value = ''; $refs['{{ $formRef }}'].submit()"
-            class="absolute top-0 right-0 flex h-full items-center pr-2 cursor-pointer">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                stroke="currentColor" class="size-4 text-slate-500">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
-            </svg>
+
+    @if ('textarea' != $type)
+        @if ($formRef)
+            <button type="button"
+                @click="$refs['input-{{ $name }}'].value = ''; $refs['{{ $formRef }}'].submit()"
+                class="absolute top-0 right-0 flex h-full items-center pr-2 cursor-pointer">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                    stroke="currentColor" class="size-4 text-slate-500">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+                </svg>
+        @endif
+        </button>
+        <input x-ref="input-{{ $name }}" type="{{ $type }}" placeholder="{{ $placeholder }}"
+            name="{{ $name }}" value="{{ old($name, $value) }}" id="{{ $name }}"
+            @class([
+                'w-full rounded-md border-0 py-1.5 px-2.5 text-sm ring-1 placeholder:text-slate-400 focus:ring-2 focus:ring-blue-400',
+                'pr-6' => $formRef,
+                'ring-slate-300 focus:ring-blue-400' => !$errors->has($name),
+                'ring-red-300' => $errors->has($name),
+            ])>
+    @else
+        <textarea @class([
+            'w-full rounded-md border-0 py-1.5 px-2.5 text-sm ring-1 placeholder:text-slate-400 focus:ring-2 focus:ring-blue-400',
+            'pr-6' => $formRef,
+            'ring-slate-300 focus:ring-blue-400' => !$errors->has($name),
+            'ring-red-300' => $errors->has($name),
+        ]) id="{{ $name }}" name="{{ $name }}">
+        {{ old($name, $value) }}
+        </textarea>
     @endif
-    </button>
-    <input x-ref="input-{{ $name }}" type="{{ $type }}" placeholder="{{ $placeholder }}"
-        name="{{ $name }}" value="{{ $value }}" id="{{ $name }}"
-        class="pr-6 w-full rounded-md border-0 py-1.5 px-2.5 text-sm ring-1 ring-slate-300 placeholder:text-slate-400 focus:ring-2 focus:ring-blue-400">
+
+    @error($name)
+        <div class="mt-1 text-xs text-red-500">
+            {{ $message }}
+        </div>
+    @enderror
 </div>

@@ -7,12 +7,12 @@
             @csrf
 
             <div class="mb-8">
-                <label for="email" class="mb-2 block text-sm font-medium text-slate-500">E-mail</label>
+                <x-label for="email" :required="true">E-mail</x-label>
                 <x-text-input type="email" name="email" value=""></x-text-input>
             </div>
 
             <div class="mb-8">
-                <label for="password" class="mb-2 block text-sm font-medium text-slate-500">Password</label>
+                <x-label for="password" :required="true">Password</x-label>
                 <x-text-input type="password" name="password" value=""></x-text-input>
             </div>
 
