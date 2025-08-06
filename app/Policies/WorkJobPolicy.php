@@ -4,6 +4,7 @@ namespace App\Policies;
 
 use App\Models\User;
 use App\Models\WorkJob;
+use Illuminate\Http\Response;
 
 class WorkJobPolicy
 {
@@ -11,6 +12,11 @@ class WorkJobPolicy
      * Determine whether the user can view any models.
      */
     public function viewAny(?User $user): bool
+    {
+        return true;
+    }
+
+    public function viewAnyEmployerJob(User $user): bool
     {
         return true;
     }
@@ -28,15 +34,23 @@ class WorkJobPolicy
      */
     public function create(User $user): bool
     {
-        return false;
+        return $user->employer === null;
     }
 
     /**
      * Determine whether the user can update the model.
      */
-    public function update(User $user, WorkJob $job): bool
+    public function update(User $user, WorkJob $job): bool | Response
     {
-        return false;
+        if ($job->employer->user_id !== $user->id) {
+            return false;
+        };
+
+        if ($job->jobApplications()->count() > 0) {
+            return Response::deny('Cannot change the job with applications');
+        }
+
+        return true;
     }
 
     /**
@@ -44,7 +58,7 @@ class WorkJobPolicy
      */
     public function delete(User $user, WorkJob $job): bool
     {
-        return false;
+        return $job->employer->user_id === $user->id;
     }
 
     /**
@@ -52,7 +66,7 @@ class WorkJobPolicy
      */
     public function restore(User $user, WorkJob $job): bool
     {
-        return false;
+        return $job->employer->user_id === $user->id;
     }
 
     /**
@@ -60,7 +74,7 @@ class WorkJobPolicy
      */
     public function forceDelete(User $user, WorkJob $job): bool
     {
-        return false;
+        return $job->employer->user_id === $user->id;
     }
 
     public function apply(User $user, WorkJob $job): bool

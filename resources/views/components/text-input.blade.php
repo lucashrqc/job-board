@@ -25,9 +25,7 @@
             'pr-6' => $formRef,
             'ring-slate-300 focus:ring-blue-400' => !$errors->has($name),
             'ring-red-300' => $errors->has($name),
-        ]) id="{{ $name }}" name="{{ $name }}">
-        {{ old($name, $value) }}
-        </textarea>
+        ]) id="{{ $name }}" name="{{ $name }}">{{ old($name, $value) }}</textarea>
     @endif
 
     @error($name)

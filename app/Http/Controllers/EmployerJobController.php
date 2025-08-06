@@ -2,17 +2,27 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\EmployerJobRequest;
 use App\Models\WorkJob;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 
 class EmployerJobController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        return view('employer_job.index');
+        Gate::authorize('viewAnyEmployerJob', WorkJob::class);
+
+        return view('employer_job.index', [
+            'jobs' => $request->user()
+                ->employer
+                ->work_jobs()
+                ->with(['employer', 'jobApplications', 'jobApplications.user'])
+                ->get()
+        ]);
     }
 
     /**
@@ -20,56 +30,44 @@ class EmployerJobController extends Controller
      */
     public function create()
     {
+        Gate::authorize('create', WorkJob::class);
         return view('employer_job.create');
     }
 
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(EmployerJobRequest $request)
     {
-        $validated = $request->validate([
-            'title' => 'required|string|max:255',
-            'location' => 'required|string|max:255',
-            'salary' => 'required|numeric|min:5000',
-            'description' => 'required|string',
-            'experience' => 'required|in:' . implode(',', WorkJob::$experience),
-            'category' => 'required|in:' . implode(',', WorkJob::$category),
-        ]);
-
-        $request->user()->employer()->work_jobs()->create($validated);
+        Gate::authorize('store', WorkJob::class);
+        $request->user()->employer->work_jobs()->create($request->validated());
         return redirect()->route('employer-jobs.index')->with('Success', 'Job created successfully.');
-    }
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
-    {
-        //
     }
 
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(WorkJob $employerJob)
     {
-        //
+        Gate::authorize('update', $employerJob);
+        return view('employer_job.edit', ['job' => $employerJob]);
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(EmployerJobRequest $request, WorkJob $employerJob)
     {
-        //
+        $employerJob->update($request->validated());
+        return redirect()->route('employer-jobs.index')->with('success', 'Job updated successfully');
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(WorkJob $employerJob)
     {
-        //
+        $employerJob->delete();
+        return redirect()->route('employer-jobs.index')->with('success', 'Job deleted successfully.');
     }
 }
