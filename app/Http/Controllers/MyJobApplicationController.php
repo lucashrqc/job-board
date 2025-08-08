@@ -19,7 +19,7 @@ class MyJobApplicationController extends Controller
                 'applications' => $request->user()
                     ->jobApplications()
                     ->with([
-                        'work_job' => fn($query) => $query->withCount('jobApplications')->withAvg('jobApplications', 'expected_salary'),
+                        'work_job' => fn($query) => $query->withCount('jobApplications')->withAvg('jobApplications', 'expected_salary')->withTrashed(),
                         'work_job.employer'
                     ])
                     ->latest()->get()

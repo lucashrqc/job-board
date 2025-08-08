@@ -21,6 +21,7 @@ class EmployerJobController extends Controller
                 ->employer
                 ->work_jobs()
                 ->with(['employer', 'jobApplications', 'jobApplications.user'])
+                ->withTrashed()
                 ->get()
         ]);
     }
